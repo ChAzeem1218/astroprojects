@@ -1,0 +1,215 @@
+---
+import { areas } from "../data";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+const google = "https://share.google/37q71VeUY9tlSoJgd";
+const faq = [
+  [
+    "What services do you offer?",
+    "We provide general pest control, rodent control, wildlife removal and exclusion.",
+  ],
+  ["What areas do you serve?", areas.join(", ") + ", Florida."],
+  [
+    "Can I book a one-time inspection?",
+    "Yes. Call (727) 452-6754 to arrange an inspection.",
+  ],
+  [
+    "Do you offer maintenance plans?",
+    "Yes. We can schedule preventative treatments around your property’s needs.",
+  ],
+  [
+    "Which insects do you treat?",
+    "We treat ants, roaches, spiders, mosquitoes, stink bugs, stinging insects, fleas, ticks and bed bugs.",
+  ],
+  [
+    "Do you work on commercial properties?",
+    "Yes, we provide inspections and pest maintenance for businesses.",
+  ],
+  [
+    "Which animals do you remove?",
+    "Our wildlife services cover opossums, raccoons, bats, birds and snakes.",
+  ],
+  [
+    "What is wildlife exclusion?",
+    "It means finding and closing the openings animals use to enter your property.",
+  ],
+  [
+    "Can you protect my attic?",
+    "We check rooflines, vents and attic openings and recommend repairs to block access.",
+  ],
+  [
+    "Do you remove mice and rats?",
+    "Yes. We also offer rodent exclusion to help prevent new activity.",
+  ],
+  [
+    "Can I request a quote?",
+    "Call us or email info@localspestandwildlife.com with your location and concerns.",
+  ],
+  [
+    "What should I tell you when I call?",
+    "Describe what you saw or heard, where you noticed it and how long it has been happening.",
+  ],
+];
+---
+
+<section id="reviews" class="wrap pad">
+  <div class="split">
+    <div>
+      <div class="tag">Customer Reviews</div>
+      <h2>What Our Customers Say About Locals</h2>
+    </div>
+    <p>
+      Hear from neighbors across Tampa Bay about their experiences with our pest
+      control and wildlife removal team.
+    </p>
+  </div>
+  <div class="reviewrow">
+    <figure>
+      <img
+        src="/images/home.webp"
+        srcset="/images/small.webp 800w, /images/home.webp 1600w"
+        sizes="(max-width: 760px) 100vw, 1172px"
+        alt="Locals technician"
+        loading="lazy"
+      />
+      <a href={google}>See all our reviews on Google</a>
+    </figure>
+    {[
+      [
+        "Read Our Reviews",
+        "Visit Google to see what local customers say about their service.",
+      ],
+      [
+        "Share Your Experience",
+        "Had a visit from our team? Leave your feedback on our Google profile.",
+      ],
+    ].map(([title, body]) => (
+      <a href={google}>
+        <Icon name="google" />
+        <h3>{title}</h3>
+        {body}
+      </a>
+    ))}
+  </div>
+</section>
+<section class="soft pad">
+  <div class="wrap">
+    <div class="split align-items-center">
+      <div>
+        <div class="tag">Experience and Excellence</div>
+        <h2>Expertise You Can Trust</h2>
+      </div>
+      <p>
+        Our local team brings three decades of experience to inspections, pest
+        treatments and wildlife exclusion. We’ll explain what we found and how
+        you can prevent problems between visits.
+      </p>
+    </div>
+    <div class="stats">
+      {[
+        ["30+", "Years of experience"],
+        ["10", "Florida communities"],
+        ["27", "Pest and wildlife services"],
+        ["1", "Local team"],
+      ].map(([n, label]) => (
+        <div>
+          <b>{n}</b>
+          {label}
+        </div>
+      ))}
+    </div>
+    <div class="grid values">
+      {[
+        [
+          "house",
+          "Local Knowledge",
+          "We know where Florida pests shelter around homes and businesses.",
+        ],
+        [
+          "chat-dots",
+          "Clear Communication",
+          "We review the inspection findings and costs with you.",
+        ],
+        [
+          "check-circle",
+          "Ongoing Prevention",
+          "Routine visits help us spot new activity early.",
+        ],
+      ].map(([icon, title, body]) => (
+        <div>
+          <Icon name={icon} />
+          <h3>{title}</h3>
+          {body}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="wrap pad">
+  <div class="intro">
+    <div class="tag">FAQs</div>
+    <h2>Frequently Asked Questions</h2>
+    <p>
+      Quick answers about our inspections, treatments and wildlife services.
+    </p>
+  </div>
+  <div class="questions">
+    {faq.map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        {a}
+      </details>
+    ))}
+  </div>
+</section>
+<section class="soft pad" id="areas">
+  <div class="wrap split align-items-center">
+    <div>
+      <div class="tag">Areas We Serve</div>
+      <h2>Serving Pinellas County and Tampa Bay, Florida</h2>
+      <p>
+        Based in Pinellas Park, we serve homeowners and businesses from the Gulf
+        beaches to Tampa. Select your city to see it on the map.
+      </p>
+      <div class="towns">
+        {areas.map((city) => (
+          <button data-city={city}>{city}</button>
+        ))}
+      </div>
+      <div class="flexline actions">
+        <Button>View All Service Areas</Button>
+        <a href={google} class="btn black">
+          Find Us on Google
+        </a>
+      </div>
+    </div>
+    <iframe
+      loading="lazy"
+      title="Service area map"
+      src="https://www.google.com/maps?q=Pinellas+Park+Florida&amp;z=10&amp;output=embed"
+    ></iframe>
+  </div>
+</section>
+<section class="banner center">
+  <div class="wrap">
+    <h2>Start Protecting Your Home or Business With Locals Today</h2>
+    <p>Tell us what you’ve noticed and we’ll help you plan the next step.</p>
+    <div class="flexline actions justify-content-center">
+      <Button>Call (727) 452-6754</Button>
+      <a href="#" class="btn light">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-city]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        document.querySelector("iframe")!.src =
+          "https://www.google.com/maps?q=" +
+          encodeURIComponent(btn.dataset.city + ", Florida") +
+          "&z=12&output=embed";
+      }),
+  );
+</script>

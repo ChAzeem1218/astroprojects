@@ -1,0 +1,194 @@
+---
+import { areas, groups } from "../data";
+import Icon from "./Icon.astro";
+const google = "https://share.google/37q71VeUY9tlSoJgd";
+const contact = [
+  ["telephone", "(727) 452-6754", "tel:+17274526754"],
+  [
+    "envelope",
+    "info@localspestandwildlife.com",
+    "mailto:info@localspestandwildlife.com",
+  ],
+  ["clock", "Request an appointment", "#contact"],
+  ["geo-alt", "Serving Pinellas County and Tampa Bay, FL", google],
+];
+---
+
+<section class="contactbox" id="contact">
+  <div class="details-panel">
+    <h3>Contact Information</h3>
+    {contact.slice(0, 3).map(([name, label, url], i) => (
+      <a href={url}>
+        <Icon name={name} />
+        <span>
+          <small>{["Phone", "Email", "Scheduling"][i]}</small>
+          {label}
+        </span>
+      </a>
+    ))}
+  </div>
+  <div class="form-panel">
+    <div class="tag">Contact Us Today</div>
+    <h2>Get in Touch With Us Today</h2>
+    <p>
+      Tell us what you’ve seen and where you’ve noticed it. Our local team can
+      help you choose the right inspection, treatment or wildlife removal
+      service.
+    </p>
+    <form class="row g-2" onsubmit="return false">
+      {[
+        "Full Name",
+        "Phone Number",
+        "Email Address",
+        "Address or ZIP Code",
+      ].map((field, i) => (
+        <div class="col-sm-6">
+          <input
+            type={["text", "tel", "email", "text"][i]}
+            aria-label={field}
+            placeholder={field}
+          />
+        </div>
+      ))}
+      <div class="col-12">
+        <select aria-label="Service Needed">
+          <option value="">Service Needed</option>
+          {groups
+            .flatMap(([title, , , ...rest]) => [title, ...rest])
+            .map((label) => (
+              <option>{label}</option>
+            ))}
+        </select>
+      </div>
+      <div class="col-12">
+        <textarea
+          aria-label="How can we help?"
+          placeholder="Tell us about your pest or wildlife concern"
+        ></textarea>
+      </div>
+      <small>
+        By sending this form you agree that Locals Pest and Wildlife may contact
+        you about your request.
+      </small>
+      <div class="col-12">
+        <a href="#" class="btn black">
+          Send Message
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="callstrip">
+    <div class="wrap d-flex flex-wrap justify-content-between align-items-center gap-4">
+      <div>
+        <div class="tag">Call for a Free Estimate</div>
+        <h2>Ready for a Pest-Free Home? Talk to Locals Today.</h2>
+      </div>
+      <a href="tel:+17274526754">
+        <Icon name="telephone" />
+        <div>
+          <small>Let’s Talk</small>(727) 452-6754
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Service areas">
+    <div>
+      {[0, 1, 2].map((n) => (
+        <div aria-hidden={n !== 0}>
+          {areas.map((city) => (
+            <span>{city}, FL</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="wrap footergrid">
+    <div>
+      <img
+        src="/images/logo.webp"
+        width="186"
+        height="60"
+        alt="Locals Pest and Wildlife"
+        loading="lazy"
+      />
+      <p>
+        Pest control, humane wildlife removal and exclusion for homes and
+        businesses across Pinellas County and Tampa Bay. Locally owned and
+        operated.
+      </p>
+      <div class="local">
+        Based in <strong>Pinellas Park, FL</strong>
+      </div>
+      <div class="social">
+        {[
+          ...contact.slice(0, 2),
+          contact[3],
+          ["google", "Google Business Profile", google],
+        ].map(([name, label, url]) => (
+          <a href={url} aria-label={label}>
+            <Icon name={name} />
+          </a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      {[
+        "Home",
+        "About Us",
+        "Services",
+        "Service Areas",
+        "Gallery",
+        "Testimonials",
+        "Contact Us",
+      ].map((label, i) => (
+        <a
+          href={
+            "#" +
+            ["", "about", "services", "areas", "gallery", "reviews", "contact"][
+              i
+            ]
+          }
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+    <div>
+      <h3>Services</h3>
+      {[
+        "General Pest Control",
+        "Wildlife Removal",
+        "Mosquito Control",
+        "Rodent Control",
+        "Wildlife Exclusion",
+        "Ant Control",
+        "Bed Bug Treatment",
+      ].map((label) => (
+        <a href="#services">{label}</a>
+      ))}
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      {contact.map(([name, label, url]) => (
+        <a href={url}>
+          <Icon name={name} />
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="copyright">
+    <div class="wrap d-flex flex-wrap justify-content-between gap-2">
+      <span>
+        © {new Date().getFullYear()} Locals Pest and Wildlife. All rights
+        reserved.
+      </span>
+      <span>
+        Pinellas Park, FL &nbsp; | &nbsp; <a href="#">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>

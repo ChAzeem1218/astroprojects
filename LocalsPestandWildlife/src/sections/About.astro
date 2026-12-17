@@ -1,0 +1,118 @@
+---
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+---
+
+<section class="wrap pad" id="about">
+  <div class="split">
+    <div>
+      <div class="tag">About Locals Pest and Wildlife</div>
+      <h2>Your Local Pest Control and Wildlife Experts</h2>
+    </div>
+    <div>
+      <p>
+        We live and work in the Tampa Bay communities we serve. For three
+        decades, our work has centered on helping neighbors protect their homes
+        and businesses.
+      </p>
+      <p>
+        We start by inspecting your property and explaining what we find.
+        Whether you need a single treatment or ongoing pest control, we’ll walk
+        you through the options and costs before work begins.
+      </p>
+      <Button>More About Us</Button>
+    </div>
+  </div>
+  <div class="aboutphoto">
+    <img
+      class="wide"
+      src="/images/home.webp"
+      srcset="/images/small.webp 800w, /images/home.webp 1600w"
+      sizes="(max-width: 760px) 100vw, 1172px"
+      alt="Locals technician inspecting a Florida home"
+      loading="lazy"
+    />
+    <aside>
+      <h3>Professional Service, Local Knowledge and Lasting Protection</h3>
+      {[
+        "Inspections for homes and businesses",
+        "Humane wildlife removal and exclusion",
+        "Clear estimates before work begins",
+        "Preventative pest maintenance plans",
+      ].map((label) => (
+        <div>✓ &nbsp; {label}</div>
+      ))}
+    </aside>
+  </div>
+  <div class="benefits">
+    {[
+      [
+        "shield-check",
+        "Reliable Results",
+        "We trace activity back to the source and look for conditions that attract pests.",
+      ],
+      [
+        "star",
+        "Careful Work",
+        "We check vents, rooflines and hidden gaps where animals can enter.",
+      ],
+    ].map(([name, title, body]) => (
+      <div>
+        <Icon name={name} />
+        <div>
+          <h3>{title}</h3>
+          {body}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<section class="why">
+  <div class="wrap split">
+    <img
+      src="/images/tech.webp"
+      alt="Locals technician on a residential visit"
+      loading="lazy"
+    />
+    <div>
+      <div class="tag">Why Choose Us</div>
+      <h2>Why Tampa Bay Homeowners and Businesses Choose Locals</h2>
+      <p>
+        We know the neighborhoods we serve. Our team checks the places pests
+        hide, explains what’s happening and helps you plan for the months ahead.
+      </p>
+      <div class="reasons">
+        {[
+          [
+            "people",
+            "Local Professionals",
+            "Talk to a team familiar with Florida pests and wildlife.",
+          ],
+          [
+            "clock",
+            "Flexible Service",
+            "Choose a single visit or a recurring maintenance plan.",
+          ],
+          [
+            "tools",
+            "Practical Repairs",
+            "We seal openings that let animals into attics and roofs.",
+          ],
+          [
+            "heart",
+            "Honest Pricing",
+            "We explain the work and costs before we start.",
+          ],
+        ].map(([name, title, body]) => (
+          <div>
+            <Icon name={name} />
+            <div>
+              <h3>{title}</h3>
+              {body}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

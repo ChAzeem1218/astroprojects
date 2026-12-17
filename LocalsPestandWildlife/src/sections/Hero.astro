@@ -1,0 +1,86 @@
+---
+import Button from "../components/Button.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { groups } from "../data";
+---
+
+<section class="hero">
+  <img
+    class="hero-photo"
+    src="/images/home.webp"
+    srcset="/images/small.webp 800w, /images/home.webp 1600w"
+    sizes="100vw"
+    fetchpriority="high"
+    alt=""
+  />
+  <div class="dots">
+    {["home", "squirrel", "mosquito", "snake", "rats"].map((file, i) => (
+      <button
+        aria-label={"View image " + (i + 1)}
+        aria-pressed={i === 0}
+        data-photo={file}
+      ></button>
+    ))}
+  </div>
+  <div class="wrap">
+    <div class="tag">Pest Control • Wildlife Removal • Exclusion</div>
+    <h1>
+      Trusted Pest Control and Wildlife Removal Experts in Pinellas County and
+      Tampa Bay, FL
+    </h1>
+    <p>
+      From ants in the kitchen to raccoons in the attic, Locals Pest and
+      Wildlife helps Tampa Bay homeowners and businesses get rid of unwanted
+      visitors. Our local team finds how pests get inside, removes wildlife
+      humanely, and seals entry points to keep animals from coming back. Choose
+      a one-time inspection or a maintenance plan tailored to your property.
+    </p>
+    <div class="flexline actions">
+      <Button phone>Call (727) 452-6754</Button>
+      <Button outline>Get a Free Estimate</Button>
+    </div>
+    <div class="flexline badges">
+      <span>
+        <b>30+</b> Years of experience
+      </span>
+      <span>
+        <b>✓</b> Locally owned
+      </span>
+      <span>
+        <b>✓</b> Humane removal
+      </span>
+    </div>
+  </div>
+</section>
+<div class="wrap carousel">
+  <h2>How We Can Help</h2>
+  <div class="controls">
+    <button aria-label="Previous service">‹</button>
+    <button aria-label="Next service">›</button>
+  </div>
+  <div class="track">
+    {groups.map((group) => (
+      <ServiceCard group={group} />
+    ))}
+  </div>
+</div>
+<script>
+  const photo = document.querySelector<HTMLImageElement>(".hero-photo")!;
+  const dots = document.querySelectorAll<HTMLButtonElement>(".dots button");
+  dots.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        photo.removeAttribute("srcset");
+        photo.src = "/images/" + btn.dataset.photo + ".webp";
+        dots.forEach((d) => d.setAttribute("aria-pressed", String(btn === d)));
+      }),
+  );
+
+  const track = document.querySelector(".track")!;
+  document.querySelectorAll(".controls button").forEach((btn, i) =>
+    btn.addEventListener("click", () => {
+      if (i) track.append(track.firstElementChild!);
+      else track.prepend(track.lastElementChild!);
+    }),
+  );
+</script>

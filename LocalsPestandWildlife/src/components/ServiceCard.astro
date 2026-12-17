@@ -1,0 +1,15 @@
+---
+const {
+  group: [title, image, label],
+} = Astro.props;
+---
+
+<a class="card" href="#">
+  <img
+    loading="lazy"
+    src={"/images/" + (image === "home" ? "small" : image) + ".webp"}
+    alt=""
+  />
+  <strong>{title}</strong>
+  <span>{label}</span>
+</a>

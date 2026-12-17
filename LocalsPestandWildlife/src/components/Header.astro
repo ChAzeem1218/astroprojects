@@ -1,0 +1,71 @@
+---
+import Button from "./Button.astro";
+import { areas, groups } from "../data";
+---
+
+<header>
+  <div class="top">
+    <div class="wrap flexline">
+      <a href="tel:+17274526754">☎ &nbsp; (727) 452-6754</a>
+      <a href="mailto:info@localspestandwildlife.com">
+        ✉ &nbsp; info@localspestandwildlife.com
+      </a>
+      <span>Locally Owned &nbsp; • &nbsp; Tampa Bay, FL</span>
+    </div>
+  </div>
+  <div class="wrap flexline main">
+    <a href="#">
+      <img
+        src="/images/logo.webp"
+        width="180"
+        height="58"
+        alt="Locals Pest and Wildlife"
+      />
+    </a>
+    <nav id="menu">
+      <a href="#">Home</a>
+      <a href="#about">About Us</a>
+      {[
+        ["Services", groups.map((g) => g[0]), "services"],
+        ["Service Areas", areas, "areas"],
+      ].map(([name, list, id]) => (
+        <details>
+          <summary>{name}</summary>
+          <div>
+            {(list as string[]).map((item) => (
+              <a href={"#" + id}>{item}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <Button phone>Call Now</Button>
+    <button
+      id="toggle"
+      aria-label="Menu"
+      aria-controls="menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector("nav")!,
+    toggle = document.querySelector("#toggle")!;
+  document.addEventListener("click", (e) => {
+    const el = e.target as Element;
+    document.querySelectorAll("nav details").forEach((d) => {
+      if (!d.contains(el) || el.closest("a")) d.removeAttribute("open");
+    });
+    if (el === toggle) menu.classList.toggle("open");
+    else if (!el.closest("summary")) menu.classList.remove("open");
+    toggle.setAttribute(
+      "aria-expanded",
+      String(menu.classList.contains("open")),
+    );
+  });
+</script>

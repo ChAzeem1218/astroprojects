@@ -1,0 +1,10 @@
+---
+import { readFileSync } from "node:fs";
+const { name } = Astro.props;
+const svg = readFileSync(
+  "node_modules/bootstrap-icons/icons/" + name + ".svg",
+  "utf8",
+);
+---
+
+<i aria-hidden="true" set:html={svg} />

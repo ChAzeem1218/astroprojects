@@ -1,0 +1,109 @@
+---
+import { groups } from "../data";
+import Button from "../components/Button.astro";
+const descriptions = [
+  "Protect your home or workplace with a one-time inspection, preventative treatments or a regular maintenance plan.",
+  "Humane removal for raccoons, opossums, birds, bats and snakes around your home.",
+  "Reduce mosquito activity in your yard and ask about flea, tick and stinging insect treatments.",
+  "Find signs of rats and mice, remove rodents and close the openings they use to get inside.",
+  "Protect your roof and attic by sealing gaps along vents, eaves and other wildlife entry points.",
+  "Target ants, roaches, spiders, stink bugs and bed bugs with treatments suited to each infestation.",
+];
+---
+
+<section class="wrap pad" id="services">
+  <div class="intro">
+    <div class="tag">Our Services</div>
+    <h2>Pest Control, Wildlife Removal and Exclusion Under One Roof</h2>
+    <p>
+      From a single pest inspection to long-term prevention, explore our
+      services for Tampa Bay homes and businesses.
+    </p>
+  </div>
+  <div class="row g-4">
+    {groups.map(([title, file], i) => (
+      <div class="col-md-6 col-lg-4">
+        <a href="#" class="tile">
+          <img
+            src={"/images/" + (file === "home" ? "small" : file) + ".webp"}
+            alt=""
+            loading="lazy"
+          />
+          <h3>{title}</h3>
+          <p>{descriptions[i]}</p>
+          <b>See Details &nbsp; →</b>
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="more soft d-flex align-items-center justify-content-between flex-wrap gap-3">
+    Also available for commercial properties, rental homes and routine pest
+    maintenance.
+    <a class="btn black" href="#">
+      View All Services
+    </a>
+  </div>
+</section>
+<section class="wrap pad" id="gallery">
+  <div class="tag">Photo Gallery</div>
+  <div class="d-flex justify-content-between align-items-center flex-wrap">
+    <h2>Common Pests Around Tampa Bay</h2>
+    <a href="#">View the full gallery</a>
+  </div>
+  <div class="photos">
+    {[
+      ["ants", "Ant Control"],
+      ["birds", "Bird Removal"],
+      ["rats", "Rodent Control"],
+      ["snake", "Snake Removal"],
+      ["mosquito", "Mosquito Control"],
+    ].map(([file, label]) => (
+      <figure>
+        <img
+          src={"/images/" + (file === "home" ? "small" : file) + ".webp"}
+          loading="lazy"
+          alt={label}
+        />
+        <figcaption>{label}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="feature">
+    <div>
+      <div class="tag">Wildlife Exclusion</div>
+      <h3>Where Animals Get In</h3>
+      <p>
+        Gaps at the roofline and sheltered eaves are common entry and nesting
+        spots.
+      </p>
+      <Button>Explore Wildlife Services</Button>
+    </div>
+    {[
+      ["squirrel", "Roofline openings"],
+      ["birds", "Nesting under eaves"],
+    ].map(([file, label]) => (
+      <figure>
+        <img
+          loading="lazy"
+          src={"/images/" + (file === "home" ? "small" : file) + ".webp"}
+          alt={label}
+        />
+        <figcaption>{label}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<section class="banner">
+  <div class="wrap">
+    <div class="tag">Schedule an Inspection</div>
+    <h2>Ready to Protect Your Property?</h2>
+    <p>
+      Hearing movement in the attic or spotting pests around the kitchen? Tell
+      us what you’ve noticed. We’ll help you decide where to start.
+    </p>
+    <div class="flexline actions">
+      <Button>Call (727) 452-6754</Button>
+      <Button outline>Get a Free Estimate</Button>
+    </div>
+  </div>
+</section>
